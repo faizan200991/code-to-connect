@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Code to Connect | Workshop registration</title>
+  <meta name="description" content="A beginner-friendly Firebase workshop project." />
+</head>
+<body>
+  <header class="header"><div class="wrap header-inner"><a class="brand" href="./"><span class="mark">&lt;/&gt;</span> Code to Connect</a><span class="tag">Z2C · SCI · AIU</span></div></header>
+  <main class="wrap">
+    <section class="hero"><p class="eyebrow">FULL-STACK WORKSHOP / 16 DEC 2026</p><h1>Build. Connect.<br><span>Deploy.</span></h1><p>Register for a fictional workshop, store your submission in Cloud Firestore, and explore a protected admin dashboard.</p><div class="pills"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Firebase</span></div></section>
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+    <section id="auth-panel" class="card" hidden>
+      <p class="eyebrow">01 / AUTHENTICATION</p><h2>Get started</h2><p>Use a demo account and a unique password of at least 8 characters. Do not use real student information.</p>
+      <form id="auth-form"><label>Email<input id="email" type="email" required autocomplete="email" placeholder="demo@example.com"></label><label>Password<input id="password" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters"></label><div class="actions"><button type="submit" value="login">Sign in</button><button type="submit" value="register" class="secondary">Create account</button></div></form>
+    </section>
+    <section id="dashboard" hidden>
+      <div class="session card"><div><p class="eyebrow">02 / DASHBOARD</p><h2 id="welcome">Welcome</h2><p id="session-email"></p><span id="role" class="role"></span></div><button id="logout" class="secondary">Sign out</button></div>
+      <div class="columns"><section class="card"><p class="eyebrow">03 / WRITE DATA</p><h2>Workshop registration</h2><p>One registration per account. Submit again to update it.</p><form id="registration-form"><label>Demo name<input id="name" required maxlength="80" placeholder="Alex Demo"></label><label>Programme<select id="programme" required><option value="">Choose a programme</option><option>Computer Science</option><option>Information Technology</option><option>Other</option></select></label><label>Experience level<select id="level" required><option value="">Choose a level</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label><button type="submit">Save registration</button></form></section>
+      <section class="card"><p class="eyebrow">04 / READ DATA</p><h2>My registration</h2><p id="own-status">Loading…</p><dl id="own-details" hidden><dt>Name</dt><dd id="saved-name"></dd><dt>Programme</dt><dd id="saved-programme"></dd><dt>Level</dt><dd id="saved-level"></dd></dl><button id="refresh-own" class="secondary">Refresh data</button></section></div>
+      <section id="admin-panel" class="card admin" hidden><div class="session"><div><p class="eyebrow">05 / AUTHORIZATION</p><h2>Admin dashboard</h2><p>Only accounts granted an admin document by the project owner can read all registrations.</p></div><button id="refresh-admin" class="secondary">Refresh list</button></div><p id="admin-status" role="status"></p><div class="table-wrap"><table><thead><tr><th>Name</th><th>Programme</th><th>Level</th><th>Updated</th></tr></thead><tbody id="admin-rows"></tbody></table></div></section>
+    </section>
+  </main>
+  <footer class="wrap footer">Educational demo · No real personal data · Built with Z2C</footer>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

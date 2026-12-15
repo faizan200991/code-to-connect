@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function validRegistration() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['name', 'programme', 'level', 'updatedAt'])
+        && data.keys().hasOnly(['name', 'programme', 'level', 'updatedAt'])
+        && data.name is string && data.name.size() > 0 && data.name.size() <= 80
+        && data.programme in ['Computer Science', 'Information Technology', 'Other']
+        && data.level in ['Beginner', 'Intermediate', 'Advanced']
+        && data.updatedAt == request.time;
+    }
+    match /admins/{uid} {
+      allow get: if isOwner(uid);
+      allow list, create, update, delete: if false;
+    }
+    match /registrations/{uid} {
+      allow get: if isOwner(uid) || isAdmin();
+      allow list: if isAdmin();
+      allow create, update: if isOwner(uid) && validRegistration();
+      allow delete: if false;
+    }
+  }
+}
